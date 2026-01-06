@@ -1,0 +1,157 @@
+<!doctype html>
+ <html lang="en">
+     <head> <meta charset="utf-8" /> 
+     <meta name="viewport" content="width=device-width, initial-scale=1" /> 
+     <title>SVIPulse – Admin Panel</title> 
+
+     <link rel="stylesheet" href="css/admin.css" />
+        </head> 
+
+    <body>
+        <header class="site-header" role="banner"> 
+            <div class="brand" aria-hidden="false">
+                 <div class="logo" aria-hidden="true">SV</div> 
+                 <div> <h1>SVIPulse – Admin Panel</h1> 
+                <div style="font-size:12px;color:var(--muted)">Management Console</div>
+            </div>
+        </div>
+
+        <nav class="header-nav" aria-label="Admin controls">
+  <div class="user-indicator" aria-live="polite">
+    <span>Logged in as Admin</span>
+  </div>
+  <button class="logout-btn" aria-label="Logout">Logout</button>
+</nav>
+    
+    </header>
+     <main class="container" id="main" role="main">
+         <div class="page-title">
+             <div> <h2>Issue Management Dashboard</h2> 
+                <p>Overview and quick actions for campus issues</p>
+            </div> 
+            <div style="color:var(--muted);font-size:13px">Administrator view</div> 
+        </div>
+
+        <section class="overview" aria-label="Overview statistics">
+  <div class="dashboard-card" role="region" aria-labelledby="total-issues">
+    <div class="card-info">
+      <div id="total-issues" class="label">Total Issues</div>
+      <div class="value">128</div>
+    </div>
+    <div class="card-icon">📋</div>
+  </div>
+
+  <div class="dashboard-card" role="region" aria-labelledby="open-issues">
+    <div class="card-info">
+      <div id="open-issues" class="label">Open Issues</div>
+      <div class="value">45</div>
+    </div>
+    <div class="card-icon">⚠️</div>
+  </div>
+
+  <div class="dashboard-card" role="region" aria-labelledby="resolved-issues">
+    <div class="card-info">
+      <div id="resolved-issues" class="label">Resolved Issues</div>
+      <div class="value">83</div>
+    </div>
+    <div class="card-icon">✅</div>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="issues-heading">
+  <div class="panel-header">
+    <h3 id="issues-heading">All Reported Issues</h3>
+    <p style="margin:0;color:var(--muted);font-size:13px">Manage status and monitor incoming reports</p>
+  </div>
+
+  <div class="admin-table-wrapper" role="region" aria-label="Reported issues table">
+    <table class="admin-table" aria-describedby="issues-heading">
+      <thead>
+        <tr>
+          <th scope="col">Issue Title</th>
+          <th scope="col">Category</th>
+          <th scope="col">Location</th>
+          <th scope="col">Reported By</th>
+          <th scope="col">Status</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="issuesTableBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="panel map-panel" aria-labelledby="map-heading">
+  <div class="panel-header" style="margin-bottom:12px">
+    <h3 id="map-heading">Campus Issues Map</h3>
+    <p style="margin:0;color:var(--muted);font-size:13px">Visualize reported issues across campus</p>
+  </div>
+
+  <div class="heatmap-filters">
+    <div class="filter-group">
+      <label for="categoryFilter">Category:</label>
+      <select id="categoryFilter" class="filter-select">
+        <option value="">All Categories</option>
+        <option value="Water">Water</option>
+        <option value="Electricity">Electricity</option>
+        <option value="Hygiene">Hygiene</option>
+        <option value="Miscellaneous">Miscellaneous</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="statusFilter">Status:</label>
+      <select id="statusFilter" class="filter-select">
+        <option value="">All Statuses</option>
+        <option value="open">Open</option>
+        <option value="in_progress">In Progress</option>
+        <option value="resolved">Resolved</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label for="heatmapToggle" class="toggle-label">
+        <span>Show Heatmap:</span>
+        <input type="checkbox" id="heatmapToggle" class="toggle-switch" checked>
+      </label>
+    </div>
+  </div>
+
+  <div class="map-wrapper">
+    <div id="adminMap" role="region" aria-label="Campus issues map">
+      Map placeholder — Admin map will load here
+    </div>
+    
+    <div id="heatmapLegend" class="heatmap-legend">
+      <div class="legend-header">Heatmap Legend</div>
+      <div class="legend-content">
+        <div class="legend-item">
+          <div class="legend-gradient">
+            <span class="legend-label-low">Low</span>
+            <div class="legend-color-bar"></div>
+            <span class="legend-label-high">High</span>
+          </div>
+        </div>
+        <div class="legend-description">
+          Color intensity indicates issue concentration density
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer" role="contentinfo">
+     <div>SVIPulse • Admin Panel</div>
+      <div style="text-align:right;color:var(--muted)">© SVIPulse</div>
+     </footer>
+     
+     <script type="module" src="js/firebase.js"></script> 
+     <script type="module" src="js/admin.js"></script>
+     <script
+  src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBm-omynCqhM2uMj4nd7JDxkegyUdSm1to&libraries=visualization"
+  defer>
+</script>
+
+    </body>
+</html>

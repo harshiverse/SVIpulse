@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SVIPulse - Student Portal</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="app-name">SVIPulse</div>
+            <div class="user-info">
+                <span class="user-indicator">Logged in as Student</span>
+                <button class="logout-btn" type="button">Logout</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="report-issue-section">
+            <h2>Report Issue</h2>
+            <form class="issue-form" id="issueForm">
+                <div class="form-group">
+                    <label for="issueTitle">Issue Title</label>
+                    <input type="text" id="issueTitle" name="title" required aria-required="true">
+                </div>
+
+                <div class="form-group">
+                    <label for="issueDescription">Issue Description</label>
+                    <textarea id="issueDescription" name="description" required aria-required="true"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="issueCategory">Category</label>
+                    <select id="issueCategory" name="category" required aria-required="true">
+                        <option value="">Select a category</option>
+                        <option value="Water">Water</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Hygiene">Hygiene</option>
+                        <option value="Miscellaneous">Miscellaneous</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="issueLocation">Location</label>
+                    <div class="location-input">
+                        <input type="text" id="issueLocation" name="location" placeholder="Describe the location (e.g., near water cooler, room 101)" required aria-required="true">
+                        <button type="button" class="location-btn">Use Current Location</button>
+                    </div>
+                    <div id="locationWarning" class="location-warning" style="display: none;"></div>
+                    <div class="location-help">
+                        <small>Choose one: Use GPS, click on the map below, or simply type a location description.</small>
+                    </div>
+                </div>
+
+                <div id="mapPreviewContainer" class="map-preview-container" style="display: none;">
+                    <h3>Location Preview</h3>
+                    <div id="mapPreview" class="map-preview"></div>
+                </div>
+
+                <button type="submit" class="submit-btn">Report Issue</button>
+            </form>
+        </section>
+
+        <section class="map-section">
+            <h2>Your Reported Issue Locations</h2>
+            <div class="map-instruction">Click on the map to mark issue location</div>
+            <div id="map" class="map-container">
+                Map will be loaded here
+            </div>
+        </section>
+
+        <section class="my-issues-section">
+            <div class="section-header">
+                <h2>My Reported Issues</h2>
+                <button id="seeAllBtn" class="see-all-btn" style="display: none;">See All</button>
+            </div>
+            <div id="issuesList" class="issues-list">
+                No issues reported yet
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 SVIPulse. All rights reserved.</p>
+    </footer>
+
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBm-omynCqhM2uMj4nd7JDxkegyUdSm1to&libraries=visualization" defer></script>
+    <script type="module" src="js/firebase.js"></script>
+    <script type="module" src="js/authGuard.js"></script>
+    <script type="module" src="js/issues.js"></script>
+</body>
+</html>
+
